@@ -1,0 +1,14 @@
+[
+  {"model": "main.book", "pk": 1, "fields": {"title": "O'tkan kunlar", "author": "Abdulla Qodiriy", "genre": "roman", "price": "25000.00", "year": 1925, "created_at": "2024-01-01T00:00:00Z"}},
+  {"model": "main.book", "pk": 2, "fields": {"title": "Mehrobdan chayon", "author": "Abdulla Qodiriy", "genre": "roman", "price": "22000.00", "year": 1929, "created_at": "2024-01-01T00:00:00Z"}},
+  {"model": "main.book", "pk": 3, "fields": {"title": "Sarob", "author": "Abdulla Qahhor", "genre": "roman", "price": "18000.00", "year": 1943, "created_at": "2024-01-01T00:00:00Z"}},
+  {"model": "main.book", "pk": 4, "fields": {"title": "Qo'shchinor chiroqlari", "author": "Odil Yoqubov", "genre": "roman", "price": "30000.00", "year": 1958, "created_at": "2024-01-01T00:00:00Z"}},
+  {"model": "main.book", "pk": 5, "fields": {"title": "Ulug'bek xazinasi", "author": "Odil Yoqubov", "genre": "tarix", "price": "35000.00", "year": 1973, "created_at": "2024-01-01T00:00:00Z"}},
+  {"model": "main.book", "pk": 6, "fields": {"title": "Dafina", "author": "Tog'ay Murod", "genre": "roman", "price": "20000.00", "year": 1994, "created_at": "2024-01-01T00:00:00Z"}},
+  {"model": "main.book", "pk": 7, "fields": {"title": "Yulduzlar mangu yonadi", "author": "Adil Yoqubov", "genre": "fantastika", "price": "15000.00", "year": 1980, "created_at": "2024-01-01T00:00:00Z"}},
+  {"model": "main.book", "pk": 8, "fields": {"title": "Jinlar bazmi", "author": "Xurshid Davron", "genre": "detektiv", "price": "27000.00", "year": 2005, "created_at": "2024-01-01T00:00:00Z"}},
+  {"model": "main.book", "pk": 9, "fields": {"title": "Python dasturlash", "author": "Sherzod Toshmatov", "genre": "ilmiy", "price": "45000.00", "year": 2020, "created_at": "2024-01-01T00:00:00Z"}},
+  {"model": "main.book", "pk": 10, "fields": {"title": "Django bilan web dasturlash", "author": "Alisher Rahimov", "genre": "ilmiy", "price": "50000.00", "year": 2022, "created_at": "2024-01-01T00:00:00Z"}},
+  {"model": "main.book", "pk": 11, "fields": {"title": "Boburnoma", "author": "Zahiriddin Muhammad Bobur", "genre": "tarix", "price": "40000.00", "year": 1530, "created_at": "2024-01-01T00:00:00Z"}},
+  {"model": "main.book", "pk": 12, "fields": {"title": "Alpomish", "author": "Xalq dostoni", "genre": "roman", "price": "12000.00", "year": 1999, "created_at": "2024-01-01T00:00:00Z"}}
+]

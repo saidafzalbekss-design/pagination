@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kutubxona</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background: #f8f9fa; }
+    .card-book { transition: all 0.2s; }
+    .card-book:hover { box-shadow: 0 4px 15px rgba(0,0,0,0.1); transform: translateY(-2px); }
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-dark bg-dark mb-4">
+  <div class="container">
+    <span class="navbar-brand fw-bold">📚 Kutubxona</span>
+    <span class="text-white-50">Jami: {{ total }} ta kitob</span>
+  </div>
+</nav>
+
+<div class="container mb-5">
+  <div class="bg-white rounded-3 p-3 mb-4 shadow-sm">
+    <form method="get">
+      <div class="row g-2">
+        <div class="col-md-4">
+          <input type="text" name="q" value="{{ q }}" class="form-control" placeholder="🔍 Kitob nomi yoki muallif...">
+        </div>
+        <div class="col-md-3">
+          <select name="genre" class="form-select">
+            <option value="">— Barcha janrlar —</option>
+            {% for value, label in genres %}
+              <option value="{{ value }}" {% if genre == value %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-md-3">
+          <select name="sort" class="form-select">
+            <option value="title"   {% if sort == 'title'  %}selected{% endif %}>Nomi (A-Z)</option>
+            <option value="-title"  {% if sort == '-title' %}selected{% endif %}>Nomi (Z-A)</option>
+            <option value="price"   {% if sort == 'price'  %}selected{% endif %}>Narxi (arzon)</option>
+            <option value="-price"  {% if sort == '-price' %}selected{% endif %}>Narxi (qimmat)</option>
+            <option value="year"    {% if sort == 'year'   %}selected{% endif %}>Yili (eski)</option>
+            <option value="-year"   {% if sort == '-year'  %}selected{% endif %}>Yili (yangi)</option>
+          </select>
+        </div>
+        <div class="col-md-2 d-flex gap-2">
+          <button type="submit" class="btn btn-primary flex-grow-1">Qidirish</button>
+          <a href="/" class="btn btn-outline-secondary">✕</a>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  {% if q or genre %}
+  <p class="text-muted mb-3">
+    <strong>{{ total }}</strong> ta natija
+    {% if q %} — "<em>{{ q }}</em>"{% endif %}
+    {% if genre %} — <em>{{ genre }}</em>{% endif %}
+  </p>
+  {% endif %}
+
+  {% if page_obj %}
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
+    {% for book in page_obj %}
+    <div class="col">
+      <div class="card card-book h-100">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-start mb-2">
+            <span class="badge bg-secondary">{{ book.get_genre_display }}</span>
+            <small class="text-muted">{{ book.year }}</small>
+          </div>
+          <h5 class="card-title fw-bold">{{ book.title }}</h5>
+          <p class="card-text text-muted">{{ book.author }}</p>
+          <div class="d-flex justify-content-between align-items-center">
+            <span class="fw-bold text-success">{{ book.price|floatformat:0 }} so'm</span>
+            <a href="{% url 'book_detail' book.pk %}" class="btn btn-sm btn-outline-primary">Batafsil</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="text-center py-5">
+    <div style="font-size:4rem">📭</div>
+    <h4 class="text-muted mt-3">Hech narsa topilmadi</h4>
+    <a href="/" class="btn btn-primary mt-2">Barcha kitoblar</a>
+  </div>
+  {% endif %}
+
+  {% if page_obj.has_other_pages %}
+  <nav class="mt-4">
+    <ul class="pagination justify-content-center">
+      {% if page_obj.has_previous %}
+      <li class="page-item">
+        <a class="page-link" href="?page={{ page_obj.previous_page_number }}&q={{ q }}&genre={{ genre }}&sort={{ sort }}">‹ Oldingi</a>
+      </li>
+      {% else %}
+      <li class="page-item disabled"><span class="page-link">‹ Oldingi</span></li>
+      {% endif %}
+
+      {% for num in page_obj.paginator.page_range %}
+        {% if page_obj.number == num %}
+        <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+        {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+        <li class="page-item">
+          <a class="page-link" href="?page={{ num }}&q={{ q }}&genre={{ genre }}&sort={{ sort }}">{{ num }}</a>
+        </li>
+        {% endif %}
+      {% endfor %}
+
+      {% if page_obj.has_next %}
+      <li class="page-item">
+        <a class="page-link" href="?page={{ page_obj.next_page_number }}&q={{ q }}&genre={{ genre }}&sort={{ sort }}">Keyingi ›</a>
+      </li>
+      {% else %}
+      <li class="page-item disabled"><span class="page-link">Keyingi ›</span></li>
+      {% endif %}
+    </ul>
+    <p class="text-center text-muted small">Sahifa {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</p>
+  </nav>
+  {% endif %}
+</div>
+
+</body>
+</html>

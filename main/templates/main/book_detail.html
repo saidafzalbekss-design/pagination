@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ book.title }} — Kutubxona</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-dark bg-dark mb-4">
+  <div class="container">
+    <a href="/" class="navbar-brand fw-bold">📚 Kutubxona</a>
+  </div>
+</nav>
+
+<div class="container" style="max-width:600px">
+  <div class="card shadow-sm">
+    <div class="card-body p-4">
+      <span class="badge bg-secondary mb-2">{{ book.get_genre_display }}</span>
+      <h2 class="fw-bold">{{ book.title }}</h2>
+      <p class="text-muted fs-5">{{ book.author }}</p>
+      <hr>
+      <div class="row g-3">
+        <div class="col-6">
+          <small class="text-muted d-block">Narxi</small>
+          <strong class="text-success fs-4">{{ book.price|floatformat:0 }} so'm</strong>
+        </div>
+        <div class="col-6">
+          <small class="text-muted d-block">Yili</small>
+          <strong class="fs-4">{{ book.year }}</strong>
+        </div>
+      </div>
+      <hr>
+      <div class="d-flex gap-2 flex-wrap">
+        <a href="/" class="btn btn-outline-primary">← Ro'yxatga qaytish</a>
+        {% if book.pdf_file %}
+          <a href="{% url 'book_download' book.pk %}" class="btn btn-danger">
+            📄 PDF yuklab olish
+          </a>
+        {% else %}
+          <button class="btn btn-secondary" disabled>📄 PDF mavjud emas</button>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
